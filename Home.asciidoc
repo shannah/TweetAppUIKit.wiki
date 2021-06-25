@@ -26,7 +26,7 @@ NOTE: The above dependency if for a SNAPSHOT version of the library.  I plan to 
 
 == Entity Classes
 
-link:Tweet.asciidoc[Tweet]::
+link:Tweet[Tweet]
 Encapsulates a "Tweet", which is similar to a comment or news item that you would find in a News feed.
 
 == Views
