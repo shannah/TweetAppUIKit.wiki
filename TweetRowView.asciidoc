@@ -2,11 +2,11 @@
 
 == Synopsis
 
-The _view_ used to render each row of link:TweetListView.asciidoc[TweetListView].
+The _view_ used to render each row of link:TweetListView[TweetListView].
 
 == Usage
 
-This view is used by link:TweetListView.asciidoc[TweetListView] to render its rows.  You can also use it directly using the `<tweetRowView>` tag.
+This view is used by link:TweetListView[TweetListView] to render its rows.  You can also use it directly using the `<tweetRowView>` tag.
 
 TODO: Add direct usage instructions.
 
@@ -16,9 +16,9 @@ TODO
 
 == View Model
 
-This view requires a link:Tweet.asciidoc[Tweet]-compatible `Entity` for its row model.
+This view requires a link:Tweet[Tweet]-compatible `Entity` for its row model.
 
-The following diagram shows where and how some of the link:Tweet.asciidoc[Tweet] properties are rendered:
+The following diagram shows where and how some of the link:Tweet[Tweet] properties are rendered:
 
 image::images/tweetlistview-diagram.png[]
 
