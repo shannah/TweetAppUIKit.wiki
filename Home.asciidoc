@@ -1,0 +1,40 @@
+= TweetAppUIKit
+
+== Synopsis
+
+A library for https://www.codenameone.com[Codename One] that provides views and models for building _Twitter_-like native mobile apps (e.g. for iOS, Android, etc..).
+
+== Requirements
+
+This library is intended to be used in Codename One applications using the CodeRAD framework.  As such, you will need a Codename One maven project with CodeRAD dependencies.
+
+== Installation
+
+Add the Maven dependency for the `tweet-app-ui-kit-lib` in your projects _common/pom.xml_ file in its `<dependencies>` section:
+
+[source,xml]
+----
+<dependency>
+    <groupId>com.codenameone</groupId>
+    <artifactId>tweet-app-ui-kit-lib</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <type>pom</type>
+</dependency>
+----
+
+NOTE: The above dependency if for a SNAPSHOT version of the library.  I plan to update this to a release version as soon as it is published.  If you are reading this, then it hasn't been published yet, and you will need to build it from source. This can be done by cloning the repository, and running `mvn install`.
+
+== Entity Classes
+
+link:Tweet.asciidoc[Tweet]::
+Encapsulates a "Tweet", which is similar to a comment or news item that you would find in a News feed.
+
+== Views
+
+link:TweetListView.asciidoc[TweetListView]::
+A news feed component that renders a list of `Tweet` entities in a way that resembles the _Twitter_ mobile app.
+
+link:TweetRowView.asciidoc[TweetRowView]::
+The component used by link:TweetListView.asciidoc[TweetListView] to render its rows.
+
+

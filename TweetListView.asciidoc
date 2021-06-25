@@ -1,0 +1,216 @@
+= TweetListView
+
+image::images/tweetlistview-diagram.png[]
+
+== Synopsis
+
+`TweetListView` is a _view_ that can render an `EntityList` of link:Tweet.asciidoc[Tweet]-compatible entities as a news feed with layout and style similar to the _Twitter_ news feed.
+
+== Usage
+
+Either add `import com.codename1.twitterui.views.TweetListView;` to `<imports>` tag, or use the tag library:
+
+[source,xml]
+----
+<use-taglib class="com.codename1.twitterui.TagLibrary"/>
+----
+
+Add `<tweetListView>` tag to your view where you want it to appear:
+
+[source,xml]
+----
+<tweetListView
+    provider="com.example.MyTweetProvider.class"
+/>
+----
+
+The `provider` attribute should refer to an _EntityListProvider_ implementation for that handles _refresh_ and _load more_ requests from the view.
+
+== Attributes
+
+`TweetListView` extends `EntityListView`, and supports all of its attributes.  The most important attribute is `provider` which specifies an `EntityListProvider` class that should handle "refresh" and "load more" actions on the list.
+
+== View Model
+
+See link:TweetRowView.asciidoc[TweetRowView] for view model requirements.
+
+== Actions
+
+For _row_ actions, see link:TweetListView.asciidocTweetRowView[TweetRowView]`'s actions.
+
+As a subclass of `EntityListView`, this class also supports all `EntityListView` actions.
+
+== Example: NASA RSS Feed
+
+The following example displays the NASA news feed.
+
+=== The NewsFeedProvider
+
+The `NewsFeedProvider` class is implemented to handle "refresh" and "load more" requests from the _TweetListView_.  It loads the
+NASA RSS feed and parses it into a list of link:Tweet.asciidoc[Tweet] entities, which it provides to the request.  The _TweetListView_ then uses this
+_EntityList_ to populate its rows.
+
+.src/main/java/com/example/tweetapp/providers/NewsFeedProvider.java
+[source,java]
+----
+package com.example.tweetapp.providers;
+
+import com.codename1.io.Log;
+import com.codename1.io.rest.Rest;
+import com.codename1.l10n.SimpleDateFormat;
+import com.codename1.rad.io.ParsingService;
+import com.codename1.rad.models.AbstractEntityListProvider;
+import com.codename1.rad.models.EntityList;
+import com.codename1.rad.processing.Result;
+import com.codename1.twitterui.models.TWTAuthor;
+import com.codename1.twitterui.models.TWTAuthorImpl;
+import com.codename1.twitterui.models.Tweet;
+import com.codename1.twitterui.models.TweetImpl;
+import com.codename1.util.StringUtil;
+import com.codename1.xml.Element;
+
+import java.io.ByteArrayInputStream;
+import java.io.InputStreamReader;
+import java.util.List;
+
+/**
+ * A "provider" class that provides rows to EntityListViews that want to display a news feed.
+ * This uses {@link Tweet} objects as the row models.
+ *
+ * This is used for the news feed in the HomePage.
+ */
+public class NewsFeedProvider extends AbstractEntityListProvider {
+    @Override
+    public Request getEntities(Request request) {
+
+        // Fetch NASA RSS Feed
+        Rest.get("https://www.nasa.gov/rss/dyn/breaking_news.rss")
+                .onError(evt->{
+                    // Propagate error back to the request
+                    request.error(evt.getError());
+                })
+                .fetchAsBytes(v -> {
+                    // The ParsingService will parse XML asynchronously on a background thread
+                    // so that it doesn't impede the EDT
+                    ParsingService parser = new ParsingService();
+
+                    parser.parseXML(new InputStreamReader(new ByteArrayInputStream(v.getResponseData())))
+                        .onResult((res, err) -> {
+                            if (err != null) {
+                                // Error parsing XML.  Propagate up to request.
+                                request.error(err);
+                                return;
+                            }
+
+                            // Create EntityList which will be returned to the request.
+                            EntityList out = new EntityList();
+
+                            // A date formatter to format dates in the RSS feed.
+                            // (Determined format string based on the format in the Feed)
+                            SimpleDateFormat dateFormatter = new SimpleDateFormat("EEE, dd MMM yyyy HH:mm z");
+
+                            // News items are all in <item> tags of the feed.  Get them all as a list
+                            List<Element> items = (List<Element>)res.getDescendantsByTagName("item");
+                            for (Element item : items) {
+                                try {
+                                    // Wrapping item in Result object makes it easier
+                                    // to extract values in correct format and navigate around
+                                    // nulls.
+                                    Result ritem = Result.fromContent(item);
+
+                                    // Tweet is an Entity defined in the tweet-app-ui-kit cn1lib
+                                    // to encapsulate a "Tweet", which is basically a news item.
+                                    // We will use these for the row models of the list.
+                                    Tweet tweet = new TweetImpl();
+                                    tweet.setText(ritem.getAsString("description"));
+                                    String dateString = ritem.getAsString("pubDate");
+                                    dateString = StringUtil.replaceAll(dateString, "EDT", "GMT-4:00");
+                                    dateString = StringUtil.replaceAll(dateString, "EST", "GMT-5:00");
+                                    tweet.setDatePosted(dateFormatter.parse(dateString));
+                                    tweet.setImage(item.getFirstChildByTagName("enclosure").getAttribute("url"));
+                                    tweet.setLink(ritem.getAsString("link"));
+
+                                    // TWTAuthor is an Entity defined in the tweet-app-ui-kit cn1li
+                                    // to encapsulate Tweet author details.
+                                    TWTAuthor author = new TWTAuthorImpl();
+                                    author.setName("NASA");
+                                    author.setThumbnailUrl("https://pluspng.com/img-png/nasa-logo-png-file-nasa-logo-svg-1237.png");
+                                    tweet.setAuthor(author);
+
+                                    // Add tweet to the list.
+                                    out.add(tweet);
+
+
+                                } catch (Exception ex) {
+                                    // Hopefully no exceptions here, but log them anyways
+                                    Log.e(ex);
+                                }
+                            }
+
+                            // Pass the EntityList to the request so that
+                            // it can be used by the requesting EntityListView.
+                            request.complete(out);
+                        });
+
+
+                });
+        return request;
+    }
+}
+
+----
+
+
+We need to add a lookup to this provider in the Application Delegate class:
+
+.Application delegate class
+[source,java]
+----
+@Override
+    protected void onStartController() {
+        super.onStartController();
+
+        // ...
+
+        // Add lookup to news feed provider for the TweetListView
+        addLookup(new NewsFeedProvider());
+    }
+----
+
+NOTE: We could also add this lookup in a more specific ViewController for a View containing the _TweetListView_.  Placing it in the Application delegate class makes it available throughout the entire app.
+
+=== The View
+
+The following is a Sample view containing the _TweetListView_.
+
+.src/main/rad/views/com/example/tweetapp/views/HomePage.xml
+[source,xml]
+----
+<?xml version="1.0"?>
+<border xsi:noNamespaceSchemaLocation="HomePage.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title><label iconUIID="TwitterIcon" fontIcon="(char)0xe902" ></label></title>
+
+    <use-taglib class="com.codename1.twitterui.TagLibrary"/>
+    <import>
+        import com.example.tweetapp.providers.NewsFeedProvider;
+    </import>
+
+    <tweetListView
+            layout-constraint="center"
+            provider="NewsFeedProvider.class"
+    />
+</border>
+----
+
+NOTE: The "TwitterIcon" used in the title of this view is defined in the stylesheet for project that this exmample was taken from, and won't render correctly if you simply copy and paste it into your own app from here.  It is included here for the sample so that it is consistent with the screenshots provided here.
+
+
+=== Screenshot
+
+image::images/tweetlistview-screenshot.png[]
+
+
+
+
+
+
