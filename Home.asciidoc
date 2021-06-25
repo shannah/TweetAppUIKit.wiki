@@ -31,10 +31,10 @@ Encapsulates a "Tweet", which is similar to a comment or news item that you woul
 
 == Views
 
-link:TweetListView.asciidoc[TweetListView]::
+link:TweetListView[TweetListView]::
 A news feed component that renders a list of `Tweet` entities in a way that resembles the _Twitter_ mobile app.
 
-link:TweetRowView.asciidoc[TweetRowView]::
-The component used by link:TweetListView.asciidoc[TweetListView] to render its rows.
+link:TweetRowView[TweetRowView]::
+The component used by link:TweetListView[TweetListView] to render its rows.
 
 
