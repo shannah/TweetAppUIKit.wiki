@@ -4,7 +4,7 @@ image::images/tweetlistview-diagram.png[]
 
 == Synopsis
 
-`TweetListView` is a _view_ that can render an `EntityList` of link:Tweet.asciidoc[Tweet]-compatible entities as a news feed with layout and style similar to the _Twitter_ news feed.
+`TweetListView` is a _view_ that can render an `EntityList` of link:Tweet[Tweet]-compatible entities as a news feed with layout and style similar to the _Twitter_ news feed.
 
 == Usage
 
@@ -32,11 +32,11 @@ The `provider` attribute should refer to an _EntityListProvider_ implementation 
 
 == View Model
 
-See link:TweetRowView.asciidoc[TweetRowView] for view model requirements.
+See link:TweetRowView[TweetRowView] for view model requirements.
 
 == Actions
 
-For _row_ actions, see link:TweetListView.asciidocTweetRowView[TweetRowView]`'s actions.
+For _row_ actions, see link:TweetListView[TweetRowView]`'s actions.
 
 As a subclass of `EntityListView`, this class also supports all `EntityListView` actions.
 
@@ -47,7 +47,7 @@ The following example displays the NASA news feed.
 === The NewsFeedProvider
 
 The `NewsFeedProvider` class is implemented to handle "refresh" and "load more" requests from the _TweetListView_.  It loads the
-NASA RSS feed and parses it into a list of link:Tweet.asciidoc[Tweet] entities, which it provides to the request.  The _TweetListView_ then uses this
+NASA RSS feed and parses it into a list of link:Tweet[Tweet] entities, which it provides to the request.  The _TweetListView_ then uses this
 _EntityList_ to populate its rows.
 
 .src/main/java/com/example/tweetapp/providers/NewsFeedProvider.java
