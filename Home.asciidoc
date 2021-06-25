@@ -10,7 +10,7 @@ This library is intended to be used in Codename One applications using the CodeR
 
 == Installation
 
-Add the Maven dependency for the `tweet-app-ui-kit-lib` in your projects _common/pom.xml_ file in its `<dependencies>` section:
+Add the Maven dependency for the `tweet-app-ui-kit-lib` in your project's _common/pom.xml_ file in its `<dependencies>` section:
 
 [source,xml]
 ----
