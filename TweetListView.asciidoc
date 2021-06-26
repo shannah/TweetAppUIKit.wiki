@@ -36,7 +36,7 @@ See link:TweetRowView[TweetRowView] for view model requirements.
 
 == Actions
 
-For _row_ actions, see link:TweetListView[TweetRowView]`'s actions.
+For _row_ actions, see link:TweetRowView[TweetRowView]`'s actions.
 
 As a subclass of `EntityListView`, this class also supports all `EntityListView` actions.
 
