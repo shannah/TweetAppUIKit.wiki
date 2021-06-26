@@ -112,3 +112,139 @@ UIID for the container that wraps the settings actions.
 TWTSideBarSouth::
 UIID for the south container.  This wraps the bottom left and bottom right actions.
 
+== Example
+
+As a more complete example, we can register actions in the `initControllerActions()` method of the application controller:
+
+[source,java]
+----
+@Override
+protected void initControllerActions() {
+    super.initControllerActions();
+
+    // Sidebar Actions which will be injected into the TWTSideBarView
+
+    ActionNode.builder()
+        .label("Profile")
+        .icon(FontImage.MATERIAL_ACCOUNT_CIRCLE)
+            .addToController(this, TWTSideBarView.SIDEBAR_ACTIONS, evt -> {});
+
+    ActionNode.builder()
+        .label("Lists")
+        .icon(FontImage.MATERIAL_LIST)
+            .addToController(this, TWTSideBarView.SIDEBAR_ACTIONS, evt -> {});
+
+    ActionNode.builder()
+        .label("Topics")
+        .icon(FontImage.MATERIAL_CATEGORY)
+            .addToController(this, TWTSideBarView.SIDEBAR_ACTIONS, evt -> {});
+
+    ActionNode.builder()
+        .label("Bookmarks")
+        .icon(FontImage.MATERIAL_BOOKMARKS)
+            .addToController(this, TWTSideBarView.SIDEBAR_ACTIONS, evt -> {});
+
+    ActionNode.builder()
+        .label("Moments")
+        .icon(FontImage.MATERIAL_BOLT)
+            .addToController(this, TWTSideBarView.SIDEBAR_ACTIONS, evt -> {});
+
+    ActionNode.builder()
+        .label("Create new account")
+            .addToController(this, TWTSideBarView.SIDEBAR_TOP_OVERFLOW_MENU, evt -> {});
+
+    ActionNode.builder()
+        .label("Add Existing Account")
+            .addToController(this, TWTSideBarView.SIDEBAR_TOP_OVERFLOW_MENU, evt -> {});
+
+    ActionNode.builder()
+        .label("Settings and privacy")
+            .addToController(this, TWTSideBarView.SIDEBAR_SETTINGS_ACTIONS, evt -> {});
+
+    ActionNode.builder()
+        .label("Help Center")
+            .addToController(this, TWTSideBarView.SIDEBAR_SETTINGS_ACTIONS, evt -> {});
+
+    ActionNode.builder()
+        .icon(FontImage.MATERIAL_LIGHTBULB_OUTLINE)
+            .addToController(this, TWTSideBarView.SIDEBAR_BOTTOM_LEFT_ACTIONS, evt -> {});
+
+    ActionNode.builder()
+        .icon(FontImage.MATERIAL_SCANNER)
+            .addToController(this, TWTSideBarView.SIDEBAR_BOTTOM_RIGHT_ACTIONS, evt -> {});
+
+    ActionNode.builder()
+            .icon(FontImage.MATERIAL_ACCOUNT_CIRCLE)
+            .addToController(this, TWTSideBarView.SIDEBAR_TOP_ACTIONS, evt -> {});
+
+    ActionNode.builder()
+            .icon(FontImage.MATERIAL_ACCOUNT_BALANCE_WALLET)
+            .addToController(this, TWTSideBarView.SIDEBAR_TOP_ACTIONS, evt -> {});
+
+
+    ActionNode.builder()
+            .icon("Following")
+            .label("311")
+            .addToController(this, TWTSideBarView.SIDEBAR_STATS, evt -> {});
+
+    ActionNode.builder()
+            .icon("Followers")
+            .label("344")
+            .addToController(this, TWTSideBarView.SIDEBAR_STATS, evt -> {});
+
+
+
+
+}
+
+----
+
+For the profile name and avatar, we need to add a lookup for _TWTUserProfile_.  We'll hard-code one here in the `onStartController()` method of the application controller:
+
+[source,java]
+----
+@Override
+    protected void onStartController() {
+        super.onStartController();
+
+        TWTUserProfile userProfile = new TWTUserProfileImpl();
+        userProfile.setName("Steve Hannah");
+        userProfile.setIdentifier("@shannah78");
+        userProfile.setThumbnailUrl("https://www.codenameone.com/img/steve.jpg");
+        addLookup(TWTUserProfile.class, userProfile);
+
+    }
+----
+
+Finally, in our _view_ we'll add the `<twtSideBarView>` tag inside the `<sidebar>` tag:
+
+[source,xml]
+----
+<?xml version="1.0"?>
+<border view-controller="com.example.tweetapp.controllers.HomePageViewController"
+        xsi:noNamespaceSchemaLocation="HomePage.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <title hidden="true"/>
+
+    <use-taglib class="com.codename1.twitterui.TagLibrary"/>
+    <import>
+        import com.example.tweetapp.providers.NewsFeedProvider;
+    </import>
+
+    <collapsibleHeader scrollableComponent="#tweetList">
+        <twtTitle>
+            <twtsearchButton rad-href="#SearchForm" rad-href-trigger="TWTSearchButton.SEARCH_ACTION"/>
+        </twtTitle>
+    </collapsibleHeader>
+    <sidebar>
+        <twtSideBarView/>
+    </sidebar>
+
+
+    <tweetListView
+            name="tweetList"
+            layout-constraint="center"
+            provider="NewsFeedProvider.class"
+    />
+
+</border>
+----
