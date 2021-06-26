@@ -1,0 +1,105 @@
+= TWTSideBarView
+
+== Synopsis
+
+The `<twtSideBarView>` component provides a Twitter-style navigation sidebar. It is meant to be used inside the `<sidebar>` component, and works well in conjuction with the `<twtTitle>` component, which includes a button that opens the sidebar.
+
+== Usage
+
+Typically, your view would include a `<twtSideBarView>` for the title bar to be able to open the sidebar.  Then you would place a `<txtSideBarView>` tag inside a `<sidebar>` tag.  E.g.
+
+[source,xml]
+----
+<!-- Hide the default title -->
+<title hidden="true"/>
+
+<!-- Add the twtTitle bar -->
+<twtTitle>
+    <label>My View</label>
+</twtTitle>
+
+<!-- The <sidebar> tag creates the sidebar -->
+<sidebar>
+    <!-- The twtSideBarView has the sidebar contents -->
+    <twtSideBarView/>
+</sidebar>
+----
+
+Without adding any actions or registering a `TWTUserProfile` lookup, the sidebar would be mostly blank as shown here:
+
+image::images/twtSideBarView-empty.png[]
+
+== Attributes
+
+The `<twtSideBarView>` extends `AbstractEntityView`, which extends `Container`, which extends `Component`, so it supports all attributes available to those classes. It doesn't currently define any attributes of its own.  Configuration is done via actions, styles, and the `TWTUserProfile` lookup.
+
+== Actions
+
+The following action categories are supported.
+
+SIDEBAR_TOP_ACTIONS::
+Actions displayed at the top of the sidebar.
+SIDEBAR_TOP_OVERFLOW_MENU::
+Actions displayed in the overflow menu at the top of the sidebar.
+SIDEBAR_STATS::
+Actions meant to display user stats (e.g. 2034 Posts, etc..).
+SIDEBAR_ACTIONS::
+The primary menu items in the sidebar.  These will render icon and text.
+SIDEBAR_SETTINGS_ACTIONS::
+Additional settings/related actions that are rendered below the {@link #SIDEBAR_ACTIONS} menu.  These will be rendered as text only.  No icons.
+SIDEBAR_BOTTOM_LEFT_ACTIONS::
+Actions rendered in the bottom left.
+SIDEBAR_BOTTOM_RIGHT_ACTIONS::
+Actions rendered in the bottom right.
+
+== Lookups
+
+The following lookups will be attempted and used if found.
+
+TWTUserProfile::
+If it find a TWTUserProfile via `lookup(TWTUserProfile.class)`, then it will use this as the basis for the profile avatar, name, and ID.  You would typically add this lookup to the application controller when the user logs in (or is deemed to be logged in).
+
+== Styles
+
+The following styles are used by _TWTSideBarView_, and can be overridden in your stylesheet to cusomize how the component looks.
+
+TWTSideBar::
+UIID for the component.
+TWTSideBarTopAction::
+UIID used for buttons in the _SIDEBAR_TOP_ACTIONS_ category.
+TWTSideBarAction::
+UIID used by main actions.  i.e. _SIDEBAR_ACTIONS_ category.
+TWTSideBarActionIcon::
+UIID used for icons of main actions.  I.e. icons of {@link #SIDEBAR_ACTIONS} category.
+TWTSideBarStatsAction::
+UIID used by stats actions.  I.e. _SIDEBAR_STATS_ category.
+TWTSideBarStatsActionIcon::
+UIID used for icons of stats actions.
+TWTSideBarBottomLeftAction::
+UIID used for bottom left actions. I.e. _SIDEBAR_BOTTOM_LEFT_ACTIONS_ category.
+TWTSideBarBottomLeftActionsWrapper::
+UIID used for wrapper container of all of the bottom left actions.
+TWTSideBarBottomRightAction::
+UIID used for bottom right actions. I.e. _SIDEBAR_BOTTOM_RIGHT_ACTIONS_ category.
+TWTSideBarWrapper` - Wrapper component inside _TWTSideBarView_ but wrapping all of the content.
+TWTSideBarBottomRightActionsWrapper::
+UIID used for wrapper container of all of the bottom right actions.
+TWTSideBarNorth::
+North container in the sidebar.  This wraps top actions, avatar/username, and stats actions.
+TWTSideBarOverflowMenuButton::
+UIID of the overflow menu button.
+TWTSideBarNameLabel::
+UIID for the label with the profile user name.
+TWTSideBarIDLabel::
+UIID for the label with the user ID.
+TWTSideBarStatsActionsWrapper::
+UIID for the wrapper container of all of the stats actions.
+TWTSideBarCenter::
+UIID for the wrapper container of the CENTER slot in the TWTSideBarWrapper.  This wraps the SIDEBAR_ACTIONS and _SIDEBAR_SETTINGS_ACTIONS_.
+TWTSideBarActionsWrapper::
+UIID for the sidebar actions wrapper container.
+TWTSideBarSettingsActionsWrapper::
+UIID for the container that wraps the settings actions.
+TWTSideBarSouth::
+UIID for the south container.  This wraps the bottom left and bottom right actions.
+

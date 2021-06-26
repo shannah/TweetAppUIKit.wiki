@@ -37,4 +37,7 @@ A news feed component that renders a list of `Tweet` entities in a way that rese
 link:TweetRowView[TweetRowView]::
 The component used by link:TweetListView[TweetListView] to render its rows.
 
+link:TWTSideBarView[TWTSideBarView]::
+A component that resembles the Twitter app sidebar, with user avatar, some stats (e.g. follower count), and navigation menu options.
+
 
