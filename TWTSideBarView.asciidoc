@@ -29,6 +29,10 @@ Without adding any actions or registering a `TWTUserProfile` lookup, the sidebar
 
 image::images/twtSideBarView-empty.png[]
 
+A fully-populated sidebar looks like:
+
+image::images/TWTSideBarView-populated.png[]
+
 == Attributes
 
 The `<twtSideBarView>` extends `AbstractEntityView`, which extends `Container`, which extends `Component`, so it supports all attributes available to those classes. It doesn't currently define any attributes of its own.  Configuration is done via actions, styles, and the `TWTUserProfile` lookup.
@@ -51,6 +55,11 @@ SIDEBAR_BOTTOM_LEFT_ACTIONS::
 Actions rendered in the bottom left.
 SIDEBAR_BOTTOM_RIGHT_ACTIONS::
 Actions rendered in the bottom right.
+
+.A visual representation of how lookups and actions are manifested in the TWTSideBarView.
+image::images/TWTSideBarView-actions-diagram.png[]
+
+link:images/TWTSideBarView-actions-diagram.png[Enlarge Image]
 
 == Lookups
 
