@@ -26,8 +26,15 @@ NOTE: The above dependency if for a SNAPSHOT version of the library.  I plan to 
 
 == Entity Classes
 
-link:Tweet[]::
+link:Tweet[] (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/models/Tweet.html[javadoc])::
 Encapsulates a "Tweet", which is similar to a comment or news item that you would find in a News feed.
+
+TWTAuthor (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/models/TWTAuthor.html[javadoc])::
+Encapsulates the author of a tweet, including name, ID, and avatar image.
+
+TWTUserProfile (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/models/TWTUserProfile.html[javadoc])::
+Encapsulates a user profile, that can be used for the logged in user.
+
 
 == Views
 
