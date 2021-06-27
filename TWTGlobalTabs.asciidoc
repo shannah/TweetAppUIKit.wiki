@@ -1,0 +1,138 @@
+= TWTGlobalTabs (`<globalTabs>`)
+
+image::images/globaltabs-diagram.png[]
+
+== Synopsis
+
+A _tabs_ component that is styled like the tabs in the _Twitter_ app.  Tabs are manifestations of actions added to the `TWTGlobalTabs.GLOBAL_TABS` action category.
+
+== Usage
+
+Define actions in the application delegate class that represent the tabs that you want displayed.  Make these actions `public static` so that they can be easily referenced individually from views that display the global tabs.
+
+.Actions defined in the application delegate.
+[source,java]
+----
+public static final ActionNode HOME_TAB = ActionNode.builder().
+        icon(FontImage.MATERIAL_HOME).
+        addActionListener(evt->{
+            evt.consume();
+            TWTGlobalTabs.showTab(
+                    evt,
+                    new HomePageController(ApplicationController.getApplicationController(evt))
+            );
+        }).
+        build();
+
+public static final ActionNode INBOX_TAB = ActionNode.builder().
+        icon(FontImage.MATERIAL_INBOX).
+        addActionListener(evt->{
+            evt.consume();
+            TWTGlobalTabs.showTab(
+                    evt,
+                    new InboxPageController(ApplicationController.getApplicationController(evt))
+            );
+
+        }).
+        build();
+----
+
+In the `initControllerActions()` method, register the actions with the `TWTGlobalTabs.GLOBAL_TABS` action category:
+
+[source,java]
+----
+public void initControllerActions() {
+
+    ...
+    addActions(TWTGlobalTabs.GLOBAL_TABS,
+            HOME_TAB, INBOX_TAB
+    );
+}
+----
+
+Now, in each view where the tabs should appear, add the `<globalTabs>` tag:
+
+.HomePage.xml
+[source,xml]
+----
+<?xml version="1.0"?>
+<border ...>
+    ...
+
+    <globalTabs layout-constraint="south"
+        selectedTab="com.example.tweetapp.Tweetapp.HOME_TAB"/>
+
+</border>
+----
+
+[NOTE]
+====
+The `selectedTab` attribute should reference the action corresponding to the currently-selected tab.  In the above example, the `HOME_TAB` is selected.  When adding the `<globalTabs>` component to the _Inbox_ view, we would have:
+
+[source,xml]
+----
+<globalTabs layout-constraint="south"
+        selectedTab="com.example.tweetapp.Tweetapp.INBOX_TAB"/>
+----
+====
+
+== Attributes
+
+selectedTab::
+References the action that corresponds to the _currently selected_ tab.  The currently selected tab will be styled differently to provide a hint to the user as to _where_ they are in the app.
+
+== Actions
+
+GLOBAL_TABS::
+Actions added to the `GLOBAL_TABS` category are manifested as _tabs_ in this component.
+
+== Examples
+
+=== Adding a Badge
+
+You can add a badge to any tab using the _badge_ property of the corresponding action.  E.g.
+
+[source,java]
+----
+public static final ActionNode INBOX_TAB = ActionNode.builder().
+        icon(FontImage.MATERIAL_INBOX).
+        badge("2").
+        addActionListener(evt->{
+            evt.consume();
+            TWTGlobalTabs.showTab(
+                    evt,
+                    new InboxPageController(ApplicationController.getApplicationController(evt))
+            );
+
+        }).
+        build();
+----
+
+Would result in the badge "2":
+
+And the result would be:
+
+image::images/globaltabs-with-badge.png[]
+
+In the above example we added a constant value for the badge.  Generally you want the badge value to be dynamic, though, so that it can change according to how many _new_ things there are in that tab.  You can use the `badge(StringProvider)` method to support this.  The string provider will be called whenever the view model is updated.  E.g.
+
+[source,java]
+----
+public static final ActionNode INBOX_TAB = ActionNode.builder().
+        icon(FontImage.MATERIAL_INBOX).
+        badge(viewModel -> {
+            return String.valueOf(getNumNewMessages(viewModel)); <1>
+        }).
+        addActionListener(evt->{
+            evt.consume();
+            TWTGlobalTabs.showTab(
+                    evt,
+                    new InboxPageController(ApplicationController.getApplicationController(evt))
+            );
+
+        }).
+        build();
+----
+<1> This assumes you've created a method named `getNumNewMessages()` that returns the number of new messages in the inbox.
+
+

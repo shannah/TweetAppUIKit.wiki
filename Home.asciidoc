@@ -31,13 +31,15 @@ Encapsulates a "Tweet", which is similar to a comment or news item that you woul
 
 == Views
 
-link:TweetListView[TweetListView]::
+link:TweetListView[TweetListView `<tweetListView>`]::
 A news feed component that renders a list of `Tweet` entities in a way that resembles the _Twitter_ mobile app.
 
-link:TweetRowView[TweetRowView]::
+link:TweetRowView[TweetRowView `<tweetRowView>`]::
 The component used by link:TweetListView[TweetListView] to render its rows.
 
-link:TWTSideBarView[TWTSideBarView]::
+link:TWTSideBarView[TWTSideBarView `<twtsideBarView>`]::
 A component that resembles the Twitter app sidebar, with user avatar, some stats (e.g. follower count), and navigation menu options.
+
+link:TWTGlobalTabs[TWTGlobalTabs `<globalTabs>`]::
 
 
