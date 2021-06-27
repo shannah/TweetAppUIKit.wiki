@@ -17,12 +17,10 @@ Add the Maven dependency for the `tweet-app-ui-kit-lib` in your project's _commo
 <dependency>
     <groupId>com.codenameone</groupId>
     <artifactId>tweet-app-ui-kit-lib</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0-pre1</version>
     <type>pom</type>
 </dependency>
 ----
-
-NOTE: The above dependency if for a SNAPSHOT version of the library.  I plan to update this to a release version as soon as it is published.  If you are reading this, then it hasn't been published yet, and you will need to build it from source. This can be done by cloning the repository, and running `mvn install`.
 
 == Entity Classes
 
