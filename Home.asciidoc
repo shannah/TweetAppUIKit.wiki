@@ -17,22 +17,24 @@ Add the Maven dependency for the `tweet-app-ui-kit-lib` in your project's _commo
 <dependency>
     <groupId>com.codenameone</groupId>
     <artifactId>tweet-app-ui-kit-lib</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0-pre1</version>
     <type>pom</type>
 </dependency>
 ----
 
-NOTE: The above dependency if for a SNAPSHOT version of the library.  I plan to update this to a release version as soon as it is published.  If you are reading this, then it hasn't been published yet, and you will need to build it from source. This can be done by cloning the repository, and running `mvn install`.
-
 == Entity Classes
 
-link:Tweet[]::
+link:Tweet[] (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/models/Tweet.html[javadoc])::
 Encapsulates a "Tweet", which is similar to a comment or news item that you would find in a News feed.
+
+TWTAuthor (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/models/TWTAuthor.html[javadoc])::
+Encapsulates the author of a tweet, including name, ID, and avatar image.
+
 
 link:TWTUserProfile[]::
 Encapsulates a user profile, including things like username and email.
 
-== Views
+== Views (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/views/package-summary.html[javadocs])
 
 link:TweetListView[TweetListView `<tweetListView>`]::
 A news feed component that renders a list of `Tweet` entities in a way that resembles the _Twitter_ mobile app.
@@ -51,5 +53,32 @@ A component providing the Twitter-style global navigation tabs that appear at th
 
 link:TWTTitle[TWTTitleComponent `<twtTitle>`]::
 A twitter-style title component.
+
+TweetDetailView `<tweetDetailView>` (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/views/TweetDetailView.html[javadoc])::
+ view for showing a "tweet" details. This is the logical view that would be shown when a user clicks on a "tweet" in the TweetListView to see an expanded version of the tweet.
+
+TWTNewsList `<twtnewsList>` (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/views/TWTNewsList.html[javadoc])::
+A view for displaying a list of news items. This is similar to TweetListView, except this more closely resembles the "News" section of the Twitter mobile app rather than a "tweet" list. E.g. it displays a headline, a news source, and an image associated with the headline.
+
+TWTProfileList `<txtprofileList>` (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/views/TWTProfileList.html[javadoc])::
+A component that renders a list of user profiles as either rows or badges. This is used by the TWTSearchView in TWTProfileList.ListStyle.Badges mode to render the list of recent profiles visited.
+
+TWTSearchButton `<twtsearchButton>` (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/views/TWTSearchButton.html[javadoc])::
+This component is a button that is made to look like a search field. The idea is that when the user presses the button, it will transition to a new form which has an actual search field. The look of this component is meant match the TWTSearchField component.
+
+TWTSearchField `<twtsearchField>` (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/views/TWTSearchField.html[javadoc])::
+The search field used by the TWTSearchView. This includes a TextField styled like the search field in the Twitter mobile app. It also includes a "clear" button to clear out the contents of the search and start again.
+
+TWTSettingsForm `<twtsettingsForm>` (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/views/TWTSettingsForm.html[javadoc])::
+A settings form similar to the settings form in the Twitter mobile app. This extends SettingsForm and adds the "TWT" UIID prefix so that it can override styles in the twitter stylesheet.
+
+TWTTabsView `<twttabsView>` (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/views/TWTTabsView.html[javadoc])::
+A subclass of TabsEntityView that injects Twitter-ish tab styles.
+
+TWTTitleComponent `<twtTitle>` (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/views/TWTTitleComponent.html[javadoc])::
+This component is the equivalent of the "ToolBar" for TweetAppUIKit apps. It will display either a "Back" button, or the current user’s avatar in the upper left, depending on context, The remainder of the component is filled with the "main content", which is passed to the component constructor.
+
+
+
 
 
