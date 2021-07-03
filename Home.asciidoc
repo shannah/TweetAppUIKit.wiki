@@ -29,6 +29,9 @@ NOTE: The above dependency if for a SNAPSHOT version of the library.  I plan to 
 link:Tweet[]::
 Encapsulates a "Tweet", which is similar to a comment or news item that you would find in a News feed.
 
+link:TWTUserProfile[]::
+Encapsulates a user profile, including things like username and email.
+
 == Views
 
 link:TweetListView[TweetListView `<tweetListView>`]::
@@ -37,9 +40,16 @@ A news feed component that renders a list of `Tweet` entities in a way that rese
 link:TweetRowView[TweetRowView `<tweetRowView>`]::
 The component used by link:TweetListView[TweetListView] to render its rows.
 
+link:TWTSearchButton[TWTSearchButton `<twtsearchButton>]::
+A button that looks like a search field.
+
 link:TWTSideBarView[TWTSideBarView `<twtsideBarView>`]::
 A component that resembles the Twitter app sidebar, with user avatar, some stats (e.g. follower count), and navigation menu options.
 
 link:TWTGlobalTabs[TWTGlobalTabs `<globalTabs>`]::
+A component providing the Twitter-style global navigation tabs that appear at the bottom of the app.
+
+link:TWTTitle[TWTTitleComponent `<twtTitle>`]::
+A twitter-style title component.
 
 

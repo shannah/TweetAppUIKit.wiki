@@ -1,0 +1,3 @@
+= TWTUserProfile (https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/models/TWTUserProfile.html[javadoc])
+
+Encapsulates a user profile.

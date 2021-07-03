@@ -1,0 +1,46 @@
+= TWTSearchButton (`<twtsearchButton>`)
+
+https://shannah.github.io/TweetAppUIKit/javadoc/com/codename1/twitterui/views/TWTSearchButton.html[javadoc]
+
+.The `<twtsearchButton>` component.
+image::images/TWTSearchButton.png[]
+
+== Synopsis
+
+A button that looks like the Twitter search field that appears at the top of the news feed.
+
+== Usage
+
+Typically this would be placed inside a https://github.com/shannah/CodeRAD/wiki/CollapsibleHeader[CollapsibleHeader], and often inside the link:TWTTitle[] component.
+
+[source,xml]
+----
+<collapsibleHeader scrollableComponent="#tweetList">
+    <twtTitle>
+        <twtsearchButton
+            rad-href="#SearchForm"
+            rad-href-trigger="TWTSearchButton.SEARCH_ACTION"
+        />
+    </twtTitle>
+</collapsibleHeader>
+----
+
+In the above example, the `rad-href` and `rad-href-trigger` attributes are used to "catch" the `SEARCH_ACTION` action, which is triggered when the button is pressed, and direct the user to the _SearchForm_ view.
+
+The result looks like the following screenshot:
+
+.The `<twtHeader>` component with an embedded `<twtsearchButton>`.
+image::images/TWTHeader.png[]
+
+== Actions
+
+SEARCH_ACTION::
+Triggered when the button is pressed.
+
+== Styles
+
+TWTSearchButton::
+Style used for the container.
+
+TWTSearchButtonAction::
+Style used for the internal button.

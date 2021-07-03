@@ -1,0 +1,91 @@
+= TWTTitleComponent (`<twtTitle>`)
+
+image::images/TWTHeader.png[]
+
+== Synopsis
+
+A Twitter-esque title bar, with either a _back_ button or a _hamburger menu_ button on the left, and arbitrary content on the right.  If the current controller has a _parent_ FormController, then it will render a back button.  Otherwise it will render a "menu" button using the ProfileAvatarView.  It will try to lookup a link:TWTUserProfile[] to use as the view model for the ProfileAvatarView.
+
+== Usage
+
+Place the `<twtTitle>` tag anywhere in your view.  Typically it is placed inside a `<collapsibleHeader>` tag so that it will hide when scrolling.  If you place a `<sidebar>` on the same form, then it will expand when the user presses the profile avatar button on the left.
+
+.Example from the https://github.com/shannah/tweetapp[Tweetapp demo].  Full view source https://github.com/shannah/tweetapp/blob/master/common/src/main/rad/views/com/example/tweetapp/views/HomePage.xml[here].
+[source,xml]
+----
+...
+
+<!-- TWTTitle is often placed inside a collapsible header so that it will hide
+    when scrolling down. -->
+<collapsibleHeader scrollableComponent="#tweetList">
+    <twtTitle>
+        <!-- Accepts a single child component that is used
+            as the body of the title -->
+        <twtsearchButton
+            rad-href="#SearchForm"
+            rad-href-trigger="TWTSearchButton.SEARCH_ACTION"/>
+    </twtTitle>
+</collapsibleHeader>
+
+<!-- Add a sidebar to the form that will expand when the profile avatar
+    is clicked -->
+<sidebar>
+    <!-- We use the TWTSideBarView as the sidebar contents, but
+        any component could be used here. -->
+    <twtSideBarView/>
+</sidebar>
+
+...
+----
+
+If you want the currently logged-in user's avatar to be used for the _profile avatar_ button on the left, then you need to add a link:TWTUserProfile[] object as a lookup in the controller, as shown in the snippet below.
+
+.Example from the https://github.com/shannah/tweetapp[Tweetapp demo], adding a link:TWTUserProfile[] object as a lookup so that the `TWTTitle` can use its avatar.  Full source https://github.com/shannah/tweetapp/blob/master/common/src/main/java/com/example/tweetapp/Tweetapp.java[here].
+[source,java]
+----
+ @Override
+    protected void onStartController() {
+        super.onStartController();
+        // ...
+        if (client.isLoggedIn()) {
+
+            // The client is logged in.  We hardcode the userprofile here as me
+            // but in real app you would have the profile created based on who is logged in.
+            TWTUserProfile userProfile = new TWTUserProfileImpl();
+            userProfile.setName("Steve Hannah");
+            userProfile.setIdentifier("@shannah78");
+            userProfile.setThumbnailUrl("https://www.codenameone.com/img/steve.jpg");
+            addLookup(TWTUserProfile.class, userProfile);
+
+        }
+        // ...
+
+    }
+----
+
+== Actions
+
+AVATAR_CLICKED::
+This action will be triggered when the user clicks on the avatar profile button.  If this action is not consumed, then it will trigger a ShowSideBarEvent which will cause the CollapsibleSidebar to open (or close)  the current form has one.
+
+BACK_BUTTON_CLICKED::
+This action will be triggered when the user clicks the _back_ button.  If this action is not handled (consumed), then it will fire a https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/FormController.FormBackEvent.html[FormBackEvent], that will be handled by the FormController to navigate back to the previous form.
+
+== Events
+
+ShowSideBarEvent (https://shannah.github.io/CodeRAD/javadoc/ca/weblite/shared/components/CollapsibleSideBarContainer.ShowSideBarEvent.html[javadoc])::
+Dispatched when the user clicks on the avatar button (when the sidebar is closed) if the _AVATAR_CLICKED_ action is not handled (consumed) by any listeners.  Generally you don't need to explicitly handle this event.  You simply add a CollapsibleSideBar to the form, and it will monitor this event.
+
+HideSideBarEvent (https://shannah.github.io/CodeRAD/javadoc/ca/weblite/shared/components/CollapsibleSideBarContainer.HideSideBarEvent.html[javadoc])::
+Dispatched when the user clicks on the avatar button (when the sidebar is opened) if the _AVATAR_CLICKED_ action is not handled (consumed) by any listeners.  Generally you don't need to explicitly handle this event.  You simply add a CollapsibleSideBar to the form, and it will monitor this event.
+
+FormBackEvent (https://shannah.github.io/CodeRAD/javadoc/com/codename1/rad/controllers/FormController.FormBackEvent.html[javadoc])::
+Dispatched when the user clicks the _back_ button, if the _BACK_BUTTON_CLICKED_ action is not consumed.  Generally you don't need to handle this event, as it will be handled by the FormController, and will navigate back to the previous form.
+
+== Styles
+
+TWTTitleComponent::
+The UIID for the container.
+
+TWTTitleComponentLeftButton::
+The UIID for the left button (either the _back_ button or the _sidebar_ button).
